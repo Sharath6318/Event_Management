@@ -1,0 +1,75 @@
+###Api call for register
+POST http://127.0.0.1:8000/register/
+Content-Type: application/json
+
+{
+    "username" : "javascript",
+    "email" : "javascript12@gamil.com", 
+    "password" : "password@123"
+}
+
+# python :"60564ff48268fd6a432d1e2d8f1f4252a4a23271"
+# django : 2c1b3dc1c28d747bfeaee534ad00809f98f9ab15
+
+### Api call for create Token
+POST http://127.0.0.1:8000/token/
+Content-Type: application/json
+
+{
+    "username" : "django",
+    "password" : "password@123"
+}
+
+### Api call for create Events
+
+POST http://127.0.0.1:8000/event/
+Content-Type: application/json
+Authorization: Token 2c1b3dc1c28d747bfeaee534ad00809f98f9ab15
+
+  {
+    "event_name": "AI & ML Webinar",
+    "event_type": "webinar",
+    "location": "Online",
+    "event_date": "2026-01-25",
+    "event_time": "20:00:00",
+    "status": "completed"
+  }
+
+### Api call for List all records
+
+GET http://127.0.0.1:8000/event/
+Accept: application/json
+Authorization: Token 60564ff48268fd6a432d1e2d8f1f4252a4a23271
+
+### Api call for retrive Record
+
+GET http://127.0.0.1:8000/event/2/
+Accept: application/json
+Authorization: Token 60564ff48268fd6a432d1e2d8f1f4252a4a23271
+
+### APi call for Update Record
+PUT http://127.0.0.1:8000/event/2/
+Content-Type: application/json
+Authorization: Token 60564ff48268fd6a432d1e2d8f1f4252a4a23271
+
+{
+  "event_name": "Python Developers Meetup",
+  "event_type": "meetup",
+  "location": "Chennai",
+  "event_date": "2026-02-20",
+  "event_time": "18:30:00",
+  "status": "upcoming"
+}
+
+### API call for delete record
+
+DELETE http://127.0.0.1:8000/event/3/
+Authorization: Token 60564ff48268fd6a432d1e2d8f1f4252a4a23271
+
+
+
+
+
+
+
+
